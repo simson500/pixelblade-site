@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pixel Blade — Fan Hub</title>
+  <meta name="description" content="Comprehensive fan site for Pixel Blade: guides, classes, weapons, maps, bosses, tips, media, and community resources.">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071023 0%,#0b1320 100%);color:#e6eef8;line-height:1.45}
+    header{backdrop-filter:blur(6px);position:sticky;top:0;z-index:50;background:linear-gradient(90deg,rgba(3,7,18,0.6),rgba(5,9,20,0.4));border-bottom:1px solid rgba(255,255,255,0.03)}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#111827,#0ea5a3);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071023}
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:32px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:10px}
+    .btn{background:var(--accent);color:#07203a;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    section{padding:28px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2{margin:0 0 12px;font-size:20px}
+    .muted{color:var(--muted)}
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted)}
+    .gallery{display:flex;flex-wrap:wrap;gap:10px}
+    .gallery img{width:calc(33.333% - 6px);border-radius:8px;height:120px;object-fit:cover}
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+    @media (max-width:900px){.hero,.two-col{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.gallery img{width:calc(50% - 6px)}nav{display:none}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.gallery img{width:100%}}
+    /* small interactive styles */
+    .search{display:flex;gap:8px}
+    input[type="search"]{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;color:inherit}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,20,0.6)}
+    .modal.open{display:flex}
+    .modal .box{width:min(820px,95%);background:#071029;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">PB</div>
+        <div>
+          <div style="font-weight:800">Pixel Blade</div>
+          <div class="muted" style="font-size:12px">Fan-made information hub</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#classes">Classes</a>
+        <a href="#weapons">Weapons</a>
+        <a href="#maps">Maps</a>
+        <a href="#bosses">Bosses</a>
+        <a href="#guides">Guides</a>
+        <a href="#media">Media</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Pixel Blade — Action RPG with pixel-perfect combat</h1>
+        <p class="muted">Pixel Blade is a fast-paced pixel-art action RPG where players explore layered maps, collect weapons, level up classes, and face challenging bosses. This site collects community knowledge: builds, maps, enemy tables, and tips for new and veteran players.</p>
+        <div class="cta">
+          <a class="btn" href="#download">Download / Play</a>
+          <a class="pill" id="openGuide">Quick Starter Guide</a>
+        </div>
+        <div style="margin-top:18px" class="card">
+          <strong>Key facts</strong>
+          <div class="muted" style="margin-top:8px">Genre: Action / Roguelite / RPG · Modes: Single & Multiplayer · Platforms: PC, Mobile (varies) · Art: Pixel</div>
+        </div>
+      </div>
+      <aside class="card">
+        <h3 style="margin-top:0">Player Stats (example)</h3>
+        <table>
+          <tr><th>Level</th><td>1–99</td></tr>
+          <tr><th>Currency</th><td>Coins, Shards</td></tr>
+          <tr><th>Primary Progress</th><td>Story → Dungeons → Boss Rush</td></tr>
+        </table>
+        <div style="margin-top:12px"><span class="badge">Patch: Community edition</span></div>
+      </aside>
+    </section>
+
+    <section id="overview">
+      <div class="two-col">
+        <div>
+          <h2>Game Overview</h2>
+          <p class="muted">Pixel Blade blends quick melee combat with light RPG progression. Players choose a class, farm resources, and craft or find weapons with unique modifiers. Combat emphasizes dodging, timing, and skill combos.</p>
+
+          <h3 style="margin-top:18px">Core mechanics</h3>
+          <ul class="muted">
+            <li><strong>Stamina & Dodge:</strong> Stamina used for special moves; timed dodges grant invulnerability frames.</li>
+            <li><strong>Weapon Ranks:</strong> Weapons have rarity tiers (Common → Legendary) and upgrade slots.</li>
+            <li><strong>Procedural Rooms:</strong> Many dungeons use procedural elements to increase replayability.</li>
+            <li><strong>Permadeath Modes:</strong> Optional hardcore runs for leaderboard chasing.</li>
+          </ul>
+
+          <h3 style="margin-top:18px">Progression</h3>
+          <p class="muted">Experience levels unlock skill points. Players can respec at certain NPCs or use items to reallocate skill points. Side-quests reward rare crafting materials.</p>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="margin-top:0">Quick Links</h3>
+            <div style="margin-top:8px"><a class="pill" href="#classes">Classes</a> <a class="pill" href="#weapons">Weapons</a></div>
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.02);margin:12px 0">
+            <strong>Community</strong>
+            <p class="muted" style="margin:6px 0">Discord, Reddit, and Steam community hubs often share builds and patch notes. Use official channels for downloads to avoid malware.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="classes">
+      <h2>Classes</h2>
+      <p class="muted">Below are common archetypes. Exact names and stats vary by version.</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h4>Warrior</h4>
+          <p class="muted">High HP, strong melee, shield abilities. Good for beginners and tank playstyles.</p>
+          <ul class="muted"><li>Strength: High</li><li>Speed: Medium</li><li>Special: Shield Bash</li></ul>
+        </div>
+        <div class="card">
+          <h4>Rogue</h4>
+          <p class="muted">Fast attacks, critical strikes, excels at single-target burst and stealth play.</p>
+          <ul class="muted"><li>Strength: Medium</li><li>Speed: High</li><li>Special: Backstab</li></ul>
+        </div>
+        <div class="card">
+          <h4>Mage</h4>
+          <p class="muted">Glass cannon; uses mana to cast spells and area damage.</p>
+          <ul class="muted"><li>Strength: Low</li><li>Speed: Low</li><li>Special: Elemental Burst</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="weapons">
+      <h2>Weapons & Gear</h2>
+      <p class="muted">Weapons come in types (Swords, Daggers, Staves, Bows) and can roll modifiers like "Attack Speed", "Life Steal", or "Crit Chance".</p>
+      <table style="margin-top:12px">
+        <thead><tr><th>Name</th><th>Type</th><th>Rarity</th><th>Special</th></tr></thead>
+        <tbody>
+          <tr><td>Rustbite</td><td>Sword</td><td>Common</td><td>None</td></tr>
+          <tr><td>Shiverbrand</td><td>Dagger</td><td>Rare</td><td>Chance to freeze</td></tr>
+          <tr><td>Sunflare Staff</td><td>Staff</td><td>Legendary</td><td>Area solar burst</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px">Use crafting stations to combine shards and coins to upgrade weapon levels. Lock-in legendary perks at high crafting tiers.</p>
+    </section>
+
+    <section id="maps">
+      <h2>Maps & Zones</h2>
+      <p class="muted">Typical map progression: Village → Haunted Forest → Crystal Caves → Magma Depths → Sky Ruins.</p>
+      <div class="card" style="margin-top:12px">
+        <h4>Map Features</h4>
+        <ul class="muted">
+          <li>Secret rooms hidden behind destructible walls</li>
+          <li>Puzzle chambers with pressure switches</li>
+          <li>Traversal items (double-jump, grappling hook) unlock shortcuts</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="bosses">
+      <h2>Bosses & Foes</h2>
+      <p class="muted">Boss encounters test pattern recognition, positioning, and resource management.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Bone Lord</h4>
+          <p class="muted">Summons skeletal minions and slams the ground. Weak after his big slam.</p>
+        </div>
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Ember Colossus</h4>
+          <p class="muted">Phases between melee and ranged lava waves. Bring fire resistance and mobility.</p>
+        </div>
+        <div class="card" style="flex:1;min-width:220px">
+          <h4>Sky Seraph</h4>
+          <p class="muted">Flies over the arena, calls down lightning and clones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <h2>Guides & Tips</h2>
+      <ol class="muted">
+        <li>Always master dodge timing — many boss attacks are unblockable but dodgeable.</li>
+        <li>Prioritize attack speed vs raw damage depending on your class's scaling.</li>
+        <li>Farm specific dungeons for weapon drops — each dungeon favors different loot tables.</li>
+        <li>Use consumables before boss fights: health pots, resist buffs, and temporary damage boosts.</li>
+      </ol>
+
+      <h3 style="margin-top:12px">Beginner build (Rogue)</h3>
+      <p class="muted">Stats: Crit Chance > Attack Speed > Damage. Recommended weapon: Heavy Dagger with Crit roll. Maximize mobility and one-shot windows.</p>
+    </section>
+
+    <section id="media">
+      <h2>Media</h2>
+      <p class="muted">Screenshots and fan art gallery. Click thumbnails to enlarge.</p>
+      <div class="gallery" id="gallery">
+        <img src="https://placehold.co/600x400/png?text=Screenshot+1" alt="Screenshot 1" data-full="https://placehold.co/1600x900/png?text=Screenshot+1">
+        <img src="https://placehold.co/600x400/png?text=Screenshot+2" alt="Screenshot 2" data-full="https://placehold.co/1600x900/png?text=Screenshot+2">
+        <img src="https://placehold.co/600x400/png?text=Fan+Art" alt="Fan Art" data-full="https://placehold.co/1600x900/png?text=Fan+Art">
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details class="muted"><summary>Where can I download Pixel Blade?</summary>
+        <div class="muted">Check official stores (Steam, Google Play, App Store) or the developer's website. Always download from trusted sources.</div>
+      </details>
+      <details class="muted" style="margin-top:8px"><summary>Is this an official site?</summary>
+        <div class="muted">No — this is a community fan hub with guides and aggregated information. For official news, visit the developer's channels.</div>
+      </details>
+    </section>
+
+    <section id="download">
+      <h2>Download & Install</h2>
+      <p class="muted">Links below are placeholders — replace with official URLs if you host this page.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#">Download (PC)</a>
+        <a class="btn" href="#">Google Play</a>
+        <a class="btn" href="#">App Store</a>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>Community & Modding</h2>
+      <p class="muted">Community-run mods and quality-of-life tools exist. Keep backups and scan files before installing mods. Respect the developer's terms of service.</p>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div class="muted">© Pixel Blade Fan Hub · Not affiliated with the original developers</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="muted">Built:</span>
+          <span class="badge">Single-file HTML</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="box" role="dialog" aria-modal="true">
+      <button id="closeModal" style="float:right;background:none;border:none;color:var(--muted);font-weight:700">✕</button>
+      <h3>Quick Starter Guide</h3>
+      <p class="muted">1) Choose a class that fits your playstyle. 2) Learn dodge windows. 3) Farm a mid-tier dungeon for a good starter weapon. 4) Upgrade health and damage in early levels. 5) Join community hubs for up-to-date builds.</p>
+    </div>
+  </div>
+
+  <script>
+    // Simple interactivity: gallery and modal
+    document.getElementById('openGuide').addEventListener('click',function(){document.getElementById('modal').classList.add('open');document.getElementById('modal').setAttribute('aria-hidden','false')});
+    document.getElementById('closeModal').addEventListener('click',function(){document.getElementById('modal').classList.remove('open');document.getElementById('modal').setAttribute('aria-hidden','true')});
+    document.getElementById('modal').addEventListener('click',function(e){if(e.target===this){this.classList.remove('open');this.setAttribute('aria-hidden','true')}});
+
+    // Gallery click to open image in new tab
+    document.querySelectorAll('#gallery img').forEach(img=>{
+      img.style.cursor='pointer';
+      img.addEventListener('click',()=>{window.open(img.dataset.full,'_blank')});
+    });
+
+    // Small anchor smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+      })
+    });
+
+    // Lightweight search (client-side)
+    function searchSite(q){
+      q=q.toLowerCase();
+      if(!q) return;
+      const hits=[];
+      document.querySelectorAll('main section').forEach(s=>{
+        if(s.innerText.toLowerCase().includes(q)) hits.push(s.querySelector('h2')?s.querySelector('h2').innerText:'Section');
+      });
+      alert('Search results:\n' + (hits.length?hits.join('\n'):'No results'));
+    }
+
+    // optional: expose search via console: searchSite('boss')
+  </script>
+</body>
+</html>
